@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lumina Artificia | Ultra-Premium Artificial Jewellery</title>
+<meta name="description" content="Ultra-premium artificial jewellery wholesale, retail, rental, and global export. Certified lead-free, nickel-free, and beautifully crafted in Jaipur.">
+<meta name="theme-color" content="#0a0a0a">
+
+<!-- Google Fonts for Luxury Feel -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #d4af37;
+  --gold-light: #f4e5b0;
+  --gold-dark: #b8941f;
+  --bg-dark: #0a0a0a;
+  --bg-card: #141414;
+  --text-light: #f5f5f5;
+  --text-muted: #a0a0a0;
+  --success: #10b981;
+  --danger: #ef4444;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body { 
+  background-color: var(--bg-dark); 
+  color: var(--text-light); 
+  font-family: 'Inter', sans-serif; 
+  line-height: 1.6; 
+  overflow-x: hidden; 
+}
+
+h1, h2, h3, .logo { font-family: 'Playfair Display', serif; }
+
+/* Sticky Luxury Header */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo { 
+  font-size: 1.6rem; 
+  font-weight: 700; 
+  color: var(--gold); 
+  white-space: nowrap; 
+  letter-spacing: 1px; 
+}
+.search-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-container input {
+  width: 100%;
+  padding: 12px 45px 12px 20px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+.search-container input::placeholder { color: var(--text-muted); }
+.search-container input:focus { 
+  background: rgba(255, 255, 255, 0.1); 
+  border-color: var(--gold); 
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1); 
+}
+.search-icon { position: absolute; right: 16px; color: var(--gold); font-size: 1.1rem; }
+.header-actions { display: flex; gap: 20px; align-items: center; }
+.header-icon { font-size: 1.4rem; cursor: pointer; position: relative; transition: color 0.3s; }
+.header-icon:hover { color: var(--gold); }
+.cart-badge { 
+  position: absolute; top: -6px; right: -8px; 
+  background: var(--danger); color: white; 
+  font-size: 0.65rem; padding: 2px 6px; 
+  border-radius: 50%; font-weight: bold; 
+}
+
+/* Hero Section with Auto-changing Background */
+.hero {
+  position: relative;
+  height: 85vh;
+  min-height: 500px;
+  max-height: 800px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  transition: background-image 1.5s ease-in-out;
+}
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+}
+.hero-content { position: relative; z-index: 2; padding: 20px; max-width: 700px; animation: fadeInUp 1s ease; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hero h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 20px; text-shadow: 0 4px 20px rgba(0,0,0,0.5); line-height: 1.1; }
+.hero p { font-size: 1.2rem; margin-bottom: 35px; opacity: 0.9; font-weight: 300; }
+.hero-btn {
+  display: inline-block;
+  padding: 16px 40px;
+  background: var(--gold);
+  color: var(--bg-dark);
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 50px;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  text-transform: uppercase;
+}
+.hero-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5); background: var(--gold-light); }
+
+/* Categories (Horizontal Scroll) */
+.categories {
+  padding: 30px 20px;
+  background: var(--bg-dark);
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.categories::-webkit-scrollbar { display: none; }
+.cat-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 24px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.cat-item:active { transform: scale(0.95); }
+.cat-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  margin-bottom: 10px;
+  transition: border-color 0.3s;
+}
+.cat-item:hover .cat-img { border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+.cat-name { font-size: 0.9rem; font-weight: 500; color: var(--text-light); }
+
+/* Section Headers */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 20px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-title { font-size: 1.8rem; font-weight: 600; color: var(--text-light); }
+.section-title span { color: var(--gold); }
+.view-all { color: var(--gold); font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: color 0.3s; }
+.view-all:hover { color: var(--gold-light); }
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 0 20px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 40px 60px; }
+}
+@media (min-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.product-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.product-card:hover { 
+  border-color: rgba(212, 175, 55, 0.3); 
+  transform: translateY(-8px); 
+  box-shadow: var(--shadow-gold); 
+}
+.product-img-container {
+  position: relative;
+  width: 100%;
+  padding-top: 125%; 
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.product-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.product-card:hover .product-img { transform: scale(1.08); }
+.wishlist-btn {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 36px; height: 36px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+  z-index: 2;
+}
+.wishlist-btn:hover { background: var(--danger); color: white; }
+.product-info { padding: 16px; }
+.product-brand { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 600; }
+.product-name { font-size: 1rem; font-weight: 500; color: var(--text-light); margin-bottom: 10px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.current-price { font-size: 1.2rem; font-weight: 700; color: var(--text-light); }
+.original-price { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; }
+.discount { font-size: 0.8rem; color: var(--success); font-weight: 600; }
+.whatsapp-btn {
+  width: 100%;
+  padding: 12px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+.whatsapp-btn:hover { background: #128C7E; transform: translateY(-2px); }
+
+/* Services Section */
+.services-section {
+  background: linear-gradient(to bottom, var(--bg-dark), #111);
+  padding: 60px 20px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 30px auto 0;
+}
+.service-card {
+  background: rgba(255,255,255,0.03);
+  padding: 32px 24px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  transition: all 0.4s;
+}
+.service-card:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.05); transform: translateY(-5px); }
+.service-icon { font-size: 3rem; margin-bottom: 20px; }
+.service-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; color: var(--text-light); font-family: 'Playfair Display', serif; }
+.service-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+
+/* Footer */
+footer {
+  background: #050505;
+  color: white;
+  padding: 60px 20px 100px;
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 20px; }
+.footer-desc { color: var(--text-muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto 30px; line-height: 1.7; }
+.footer-links { display: flex; justify-content: center; gap: 30px; margin: 30px 0; flex-wrap: wrap; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #666; font-size: 0.8rem; }
+
+/* Mobile Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  z-index: 999;
+}
+@media (min-width: 768px) { .bottom-nav { display: none; } }
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  gap: 4px;
+  transition: color 0.3s;
+}
+.nav-item.active { color: var(--gold); }
+.nav-item span { font-size: 1.4rem; }
+
+/* Scroll to top */
+.scroll-top {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  background: var(--gold);
+  color: var(--bg-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-gold);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 998;
+}
+.scroll-top.visible { opacity: 1; }
+@media (min-width: 768px) { .scroll-top { bottom: 30px; right: 30px; } }
+</style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<header class="sticky-header">
+  <div class="logo">LUMINA</div>
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search jewellery, codes..." onkeyup="filterProducts()">
+    <span class="search-icon">🔍</span>
+  </div>
+  <div class="header-actions">
+    <div class="header-icon">♡</div>
+    <div class="header-icon">🛒<span class="cart-badge">0</span></div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="heroSection">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Timeless Elegance,<br>Crafted for You</h1>
+    <p>Ultra-premium artificial jewellery. Wholesale, retail, rental, and global export. Certified lead-free & nickel-free.</p>
+    <a href="#products" class="hero-btn">Explore Collection</a>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories">
+  <div class="cat-item" onclick="filterByCategory('all')">
+    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=150&h=150&fit=crop" class="cat-img" alt="All">
+    <div class="cat-name">All</div>
+  </div>
+  <div class="cat-item" onclick="filterByCategory('Necklace')">
+    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=150&h=150&fit=crop" class="cat-img" alt="Necklace">
+    <div class="cat-name">Necklaces</div>
+  </div>
+  <div class="cat-item" onclick="filterByCategory('Earrings')">
+    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=150&h=150&fit=crop" class="cat-img" alt="Earrings">
+    <div class="cat-name">Earrings</div>
+  </div>
+  <div class="cat-item" onclick="filterByCategory('Bridal')">
+    <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=150&h=150&fit=crop" class="cat-img" alt="Bridal">
+    <div class="cat-name">Bridal</div>
+  </div>
+  <div class="cat-item" onclick="filterByCategory('Oxidised')">
+    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=150&h=150&fit=crop" class="cat-img" alt="Oxidised">
+    <div class="cat-name">Oxidised</div>
+  </div>
+  <div class="cat-item" onclick="filterByCategory('Rental')">
+    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=150&h=150&fit=crop" class="cat-img" alt="Rental">
+    <div class="cat-name">Rental</div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section id="products">
+  <div class="section-header">
+    <div class="section-title">Trending <span>Now</span></div>
+    <a href="#" class="view-all" onclick="filterByCategory('all'); return false;">View All</a>
+  </div>
+  <div class="product-grid" id="productGrid">
+    <!-- Products injected via JS -->
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section" id="services">
+  <div class="section-header" style="padding-top: 0;">
+    <div class="section-title">Our <span>Services</span></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏭</div>
+      <div class="service-title">Wholesale Bulk</div>
+      <div class="service-desc">Direct from manufacturer. MOQ starts at just 12 pieces. Tiered pricing up to 60% off MRP for bulk orders.</div>
+      <button class="whatsapp-btn" onclick="window.open('https://wa.me/919876543210?text=Hi,%20I%20am%20interested%20in%20Wholesale%20pricing%20and%20catalog', '_blank')">WhatsApp for Catalog</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👑</div>
+      <div class="service-title">Premium Rental</div>
+      <div class="service-desc">Rent premium bridal sets for 3 days at 30% of MRP. Includes professional cleaning and insured shipping both ways.</div>
+      <button class="whatsapp-btn" onclick="window.open('https://wa.me/919876543210?text=Hi,%20I%20want%20to%20know%20about%20Premium%20Jewellery%20Rental', '_blank')">Explore Rental</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌍</div>
+      <div class="service-title">Global Export</div>
+      <div class="service-desc">Lead-free, nickel-free certified. DDP/DDU shipping to USA, UK, UAE, and Australia via DHL/FedEx with full documentation.</div>
+      <button class="whatsapp-btn" onclick="window.open('https://wa.me/919876543210?text=Hi,%20I%20am%20interested%20in%20Global%20Export%20options', '_blank')">Export Inquiry</button>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <div class="service-title">B2B Swap Model</div>
+      <div class="service-desc">Refresh your store inventory monthly. Swap up to 20 unsold pieces. Minimum 6-month commitment for retailers.</div>
+      <button class="whatsapp-btn" onclick="window.open('https://wa.me/919876543210?text=Hi,%20I%20am%20a%20retailer%20interested%20in%20the%20B2B%20Swap%20model', '_blank')">Partner With Us</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">LUMINA ARTIFICIA</div>
+  <p class="footer-desc">Ultra-premium artificial jewellery manufacturer based in Jaipur, India. Serving wholesale, retail, rental, and global export markets with ISO-certified, skin-safe quality.</p>
+  <div class="footer-links">
+    <a href="#products">Collection</a>
+    <a href="#services">Wholesale</a>
+    <a href="#services">Rental Policy</a>
+    <a href="#services">Export Info</a>
+    <a href="https://wa.me/919876543210">Contact</a>
+  </div>
+  <div class="footer-bottom">
+    © 2024 Lumina Artificia. All Rights Reserved. | Lead-Free & Nickel-Free Certified | <a href="#" style="color: #888;">Privacy Policy</a>
+  </div>
+</footer>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+  <a href="#" class="nav-item active" onclick="scrollToTop()">
+    <span>🏠</span> Home
+  </a>
+  <a href="#products" class="nav-item">
+    <span>🔍</span> Search
+  </a>
+  <a href="https://wa.me/919876543210" class="nav-item" target="_blank">
+    <span>💬</span> WhatsApp
+  </a>
+  <a href="#" class="nav-item">
+    <span>👤</span> Profile
+  </a>
+</nav>
+
+<!-- Scroll to Top Button -->
+<div class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</div>
+
+<script>
+// --- DATA ---
+const products = [
+  { code: 'NK-101', name: 'Royal Kundan Necklace Set', brand: 'Lumina Premium', category: 'Bridal', price: 2499, mrp: 5999, image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=500&fit=crop' },
+  { code: 'ER-202', name: 'Oxidised Silver Jhumkas', brand: 'Lumina Ethnic', category: 'Oxidised', price: 899, mrp: 1499, image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=500&fit=crop' },
+  { code: 'BR-303', name: 'Polki Stone Bracelet', brand: 'Lumina Premium', category: 'Bridal', price: 1299, mrp: 2999, image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=500&fit=crop' },
+  { code: 'MA-404', name: 'Bridal Maang Tikka', brand: 'Lumina Bridal', category: 'Bridal', price: 1599, mrp: 3499, image: 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400&h=500&fit=crop' },
+  { code: 'NK-505', name: 'Minimalist Pearl Choker', brand: 'Lumina Daily', category: 'Necklace', price: 1899, mrp: 3999, image: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=400&h=500&fit=crop' },
+  { code: 'ER-606', name: 'American Diamond Studs', brand: 'Lumina Sparkle', category: 'Earrings', price: 799, mrp: 1999, image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&h=500&fit=crop' },
+  { code: 'NK-707', name: 'Temple Jewellery Long Haar', brand: 'Lumina Ethnic', category: 'Bridal', price: 3499, mrp: 7999, image: 'https://images.unsplash.com/photo-1602751584552-8ba420552259?w=400&h=500&fit=crop' },
+  { code: 'BR-808', name: 'Boho Chunky Bracelet', brand: 'Lumina Boho', category: 'Oxidised', price: 599, mrp: 1299, image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400&h=500&fit=crop' }
+];
+
+// --- BACKGROUND SLIDER (Every 9 Seconds) ---
+const heroImages = [
+  'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1200&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1200&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=1200&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=1200&h=800&fit=crop'
+];
+let currentBgIndex = 0;
+const heroSection = document.getElementById('heroSection');
+
+function changeBackground() {
+  currentBgIndex = (currentBgIndex + 1) % heroImages.length;
+  heroSection.style.backgroundImage = `url('${heroImages[currentBgIndex]}')`;
+}
+
+// Initialize first background and set 9-second interval
+heroSection.style.backgroundImage = `url('${heroImages[0]}')`;
+setInterval(changeBackground, 9000);
+
+// --- RENDER PRODUCTS ---
+function renderProducts(productList) {
+  const grid = document.getElementById('productGrid');
+  if (productList.length === 0) {
+    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #888;">No products found matching your search.</div>';
+    return;
+  }
+  
+  grid.innerHTML = productList.map(p => {
+    const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+    return `
+      <div class="product-card">
+        <div class="product-img-container">
+          <img src="${p.image}" alt="${p.name}" class="product-img" loading="lazy">
+          <div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">${p.brand}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="price-row">
+            <span class="current-price">₹${p.price.toLocaleString('en-IN')}</span>
+            <span class="original-price">₹${p.mrp.toLocaleString('en-IN')}</span>
+            <span class="discount">${discount}% OFF</span>
+          </div>
+          <button class="whatsapp-btn" onclick="orderOnWhatsApp('${p.code}', '${p.name}', ${p.price})">
+            💬 Order on WhatsApp
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// --- SEARCH & FILTER ---
+function filterProducts() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = products.filter(p => 
+    p.name.toLowerCase().includes(query) || 
+    p.code.toLowerCase().includes(query) ||
+    p.brand.toLowerCase().includes(query)
+  );
+  renderProducts(filtered);
+}
+
+function filterByCategory(category) {
+  if (category === 'all') {
+    renderProducts(products);
+  } else {
+    const filtered = products.filter(p => p.category === category || (category === 'Rental' && p.price < 2000));
+    renderProducts(filtered);
+  }
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+// --- WHATSAPP ORDER ---
+function orderOnWhatsApp(code, name, price) {
+  const message = `Hello Lumina Artificia! 👋%0A%0AI want to order:%0A💎 *Product:* ${name}%0A🔖 *Code:* ${code}%0A💰 *Price:* ₹${price}%0A%0APlease share the payment link and shipping details. Thank you!`;
+  window.open(`https://wa.me/919876543210?text=${message}`, '_blank');
+}
+
+// --- UTILITIES ---
+function toggleWishlist(btn) {
+  if (btn.textContent === '♡') {
+    btn.textContent = '♥';
+    btn.style.color = '#ef4444';
+  } else {
+    btn.textContent = '♡';
+    btn.style.color = 'white';
+  }
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Show/hide scroll to top button
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTopBtn');
+  if (window.scrollY > 500) {
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
+});
+
+// --- INITIALIZATION ---
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts(products);
+});
+</script>
+
+</body>
+</html>
